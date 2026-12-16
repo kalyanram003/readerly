@@ -359,16 +359,16 @@
 }
 
 .prose .markdown-alert-tip {
-  --tone: #2f7d5b;
+  --tone: var(--tip, #2f7d5b);
 }
 .prose .markdown-alert-important {
-  --tone: #7051a8;
+  --tone: var(--important, #7051a8);
 }
 .prose .markdown-alert-warning {
-  --tone: #a66a0c;
+  --tone: var(--warning, #a66a0c);
 }
 .prose .markdown-alert-caution {
-  --tone: #b23b3b;
+  --tone: var(--caution, #b23b3b);
 }
 
 /* ---------- footnotes, math, diagrams ---------- */

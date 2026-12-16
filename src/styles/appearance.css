@@ -1,0 +1,254 @@
+.appearance {
+  position: fixed;
+  top: calc(var(--bar-h) + 8px);
+  right: 12px;
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100vh - var(--bar-h) - 24px);
+  overflow-y: auto;
+  padding: 18px 18px 14px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+  z-index: 40;
+  font-size: 14px;
+}
+
+.appearance[hidden] {
+  display: none;
+}
+
+.appearance fieldset {
+  border: 0;
+  margin: 0 0 18px;
+  padding: 0;
+  min-width: 0;
+}
+
+.appearance legend,
+.appearance .row-label {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.appearance input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 6px;
+}
+
+.themes legend {
+  grid-column: 1 / -1;
+}
+
+.swatch {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 9px;
+  align-items: center;
+  padding: 7px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+
+.swatch:hover {
+  background: var(--surface);
+}
+
+.swatch:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.swatch:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chip {
+  grid-row: span 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+  overflow: hidden;
+}
+
+.chip i {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.swatch.auto .chip {
+  display: flex;
+}
+
+.chip .half {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+
+.chip .light {
+  background: #f2f4f0;
+  color: #1d2622;
+}
+
+.chip .dark {
+  background: #1a1d21;
+  color: #dadee3;
+}
+
+.sw-name {
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.sw-note {
+  font-size: 12px;
+  color: var(--ink-faint);
+  line-height: 1.2;
+}
+
+.fonts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fonts legend {
+  width: 100%;
+}
+
+.font-opt span,
+.seg span {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.font-opt:hover span,
+.seg label:hover span {
+  background: var(--surface);
+}
+
+.font-opt:has(input:checked) span,
+.seg label:has(input:checked) span {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.font-opt:has(input:focus-visible) span,
+.seg label:has(input:focus-visible) span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.seg {
+  display: flex;
+}
+
+.seg legend {
+  float: left;
+  width: 100%;
+}
+
+.seg label {
+  flex: 1;
+}
+
+.seg span {
+  display: block;
+  text-align: center;
+  border-radius: 0;
+  margin-left: -1px;
+  font-size: 13.5px;
+}
+
+.seg label:first-of-type span {
+  border-radius: 8px 0 0 8px;
+  margin-left: 0;
+}
+
+.seg label:last-of-type span {
+  border-radius: 0 8px 8px 0;
+}
+
+.size-row {
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.size-row .row-label {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.size-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.step {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.step.big {
+  font-size: 19px;
+}
+
+.size-out {
+  min-width: 3.2em;
+  text-align: right;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.reset {
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 13px;
+}
