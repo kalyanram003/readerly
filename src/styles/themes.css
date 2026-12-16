@@ -1,0 +1,20 @@
+/* Each theme sets the same tokens. Code colors are tuned per theme for contrast. */
+:root,
+[data-theme='porcelain'] {
+  color-scheme: light;
+  --bg: #f2f4f0;
+  --surface: #e8ebe5;
+  --ink: #1d2622;
+  --ink-soft: #4d5a54;
+  --ink-faint: #85918b;
+  --rule: #d3d9d2;
+  --accent: #2c5b8c;
+  --accent-ink: #ffffff;
+  --mark: #f3e7a6;
+  --code-bg: #e6eae4;
+  --c-keyword: #8b3d76;
+  --c-string: #3c6e2f;
+  --c-comment: #7b8681;
+  --c-number: #9a5b12;
+  --c-title: #2c5b8c;
+}

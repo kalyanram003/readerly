@@ -1,0 +1,423 @@
+/* Long-form reading typography. Scale ratio ~1.25 from the body size. */
+.prose {
+  font-family: var(--font-body);
+  font-size: var(--size);
+  line-height: var(--leading);
+  color: var(--ink);
+  font-optical-sizing: auto;
+  font-variant-ligatures: common-ligatures;
+  hanging-punctuation: first;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose table,
+.prose pre,
+.prose figure,
+.prose .markdown-alert,
+.prose .table-wrap {
+  margin: 0 0 1.15em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  position: relative;
+  font-family: var(--font-heading, var(--font-body));
+  color: var(--ink);
+  line-height: 1.2;
+  text-wrap: balance;
+  scroll-margin-top: 24px;
+  font-weight: 650;
+}
+
+.prose h1 {
+  font-size: 2.35em;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  font-weight: 700;
+  margin: 0 0 0.6em;
+}
+
+/* The doc's lead paragraph reads a step larger: an easy way in. */
+.prose h1 + p {
+  font-size: 1.14em;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.prose h2 {
+  font-size: 1.55em;
+  letter-spacing: -0.012em;
+  margin: 2.1em 0 0.55em;
+}
+
+.prose h3 {
+  font-size: 1.24em;
+  margin: 1.8em 0 0.45em;
+}
+
+.prose h4 {
+  font-size: 1.04em;
+  margin: 1.6em 0 0.4em;
+}
+
+.prose h5,
+.prose h6 {
+  font-size: 0.95em;
+  color: var(--ink-soft);
+  margin: 1.4em 0 0.3em;
+}
+
+/* Hanging section numbers in the left margin: you always know where you are. */
+.prose [data-num]::before {
+  content: attr(data-num);
+  position: absolute;
+  right: calc(100% + 0.9em);
+  top: 0.18em;
+  font-family: var(--font-ui);
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.prose h3[data-num]::before {
+  font-size: 0.56em;
+  top: 0.3em;
+}
+
+@container (max-width: 760px) {
+  .prose [data-num]::before {
+    position: static;
+    display: inline-block;
+    margin-right: 0.6em;
+    vertical-align: 0.25em;
+  }
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose .header-anchor {
+  text-decoration: none;
+  color: inherit;
+}
+
+.prose strong {
+  font-weight: 650;
+}
+
+.prose mark {
+  background: var(--mark);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose li {
+  margin: 0.3em 0;
+  padding-left: 0.2em;
+}
+
+.prose li::marker {
+  color: var(--ink-faint);
+}
+
+.prose ol > li::marker {
+  font-family: var(--font-ui);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0.2em;
+}
+
+.prose .task-list-item input {
+  accent-color: var(--accent);
+  margin: 0 0.55em 0 0;
+  transform: translateY(0.1em) scale(1.1);
+}
+
+.prose blockquote {
+  margin-left: 0;
+  padding: 0.1em 0 0.1em 1.2em;
+  border-left: 3px solid var(--rule);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose hr {
+  border: 0;
+  height: 1.5em;
+  margin: 2.4em 0;
+  text-align: center;
+}
+
+.prose hr::after {
+  content: '\2042';
+  color: var(--ink-faint);
+  font-size: 1.1em;
+}
+
+.prose img,
+.prose svg:not(.octicon) {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose img {
+  display: block;
+  margin: 1.6em auto;
+  border-radius: 6px;
+}
+
+/* ---------- code ---------- */
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.prose :not(pre) > code {
+  background: var(--code-bg);
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+}
+
+.prose pre {
+  position: relative;
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 1.1em 1.25em;
+  overflow-x: auto;
+  line-height: 1.55;
+  font-size: 0.92em;
+  tab-size: 2;
+}
+
+.prose pre code {
+  font-size: 0.8em;
+  background: none;
+}
+
+.prose .code-lang {
+  position: absolute;
+  top: 0.5em;
+  right: 0.85em;
+  font-family: var(--font-ui);
+  font-size: 0.62em;
+  color: var(--ink-faint);
+}
+
+.prose .copy-btn {
+  position: absolute;
+  bottom: 0.5em;
+  right: 0.6em;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink-soft);
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  padding: 3px 9px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.prose pre:hover .copy-btn,
+.prose .copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-literal {
+  color: var(--c-keyword);
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag,
+.hljs-addition {
+  color: var(--c-string);
+}
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--c-comment);
+  font-style: italic;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-variable,
+.hljs-deletion {
+  color: var(--c-number);
+}
+.hljs-title,
+.hljs-section,
+.hljs-type,
+.hljs-name,
+.hljs-function {
+  color: var(--c-title);
+}
+
+/* ---------- tables ---------- */
+.prose .table-wrap {
+  overflow-x: auto;
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--font-ui);
+  font-size: 0.8em;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .table-wrap table {
+  margin: 0;
+}
+
+.prose th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink-soft);
+}
+
+.prose th,
+.prose td {
+  padding: 0.6em 0.9em 0.6em 0;
+  vertical-align: top;
+}
+
+.prose td {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- callouts ---------- */
+.prose .markdown-alert {
+  --tone: var(--accent);
+  padding: 0.85em 1.1em;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 9%, var(--bg));
+  border-left: 3px solid var(--tone);
+  font-size: 0.94em;
+}
+
+.prose .markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+.prose .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 0.3em;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.85em;
+  color: var(--tone);
+}
+
+.prose .markdown-alert-title svg {
+  fill: currentColor;
+  width: 1em;
+  height: 1em;
+}
+
+.prose .markdown-alert-tip {
+  --tone: #2f7d5b;
+}
+.prose .markdown-alert-important {
+  --tone: #7051a8;
+}
+.prose .markdown-alert-warning {
+  --tone: #a66a0c;
+}
+.prose .markdown-alert-caution {
+  --tone: #b23b3b;
+}
+
+/* ---------- footnotes, math, diagrams ---------- */
+.prose .footnotes {
+  margin-top: 3em;
+  font-size: 0.85em;
+  color: var(--ink-soft);
+}
+
+.prose .footnotes-sep {
+  width: 6em;
+  margin: 3em 0 1.2em;
+  height: 1px;
+  background: var(--rule);
+}
+
+.prose .footnotes-sep::after {
+  content: none;
+}
+
+.prose .footnote-ref a {
+  text-decoration: none;
+  font-family: var(--font-ui);
+}
+
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3em 0;
+}
+
+.prose pre.mermaid {
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  padding: 1em 0;
+  font-family: var(--font-ui);
+}
+
+/* ---------- focus mode: everything but the current block steps back ---------- */
+.pane.focus .prose > * {
+  transition: opacity 0.35s var(--ease);
+  opacity: 0.22;
+}
+
+.pane.focus .prose > .is-current {
+  opacity: 1;
+}
