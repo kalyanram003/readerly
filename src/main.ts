@@ -8,18 +8,21 @@ import './styles/themes.css';
 import './styles/base.css';
 import './styles/prose.css';
 import './styles/home.css';
+import './styles/rail.css';
 
 import { icons } from './icons';
 import { Pane } from './reader/pane';
 import { renderHome } from './ui/home';
-import { ACCEPT, loadFile, newId } from './loader';
+import { ACCEPT, loadFile } from './loader';
 import { parseMarkdown } from './parsers/markdown';
+import { settings } from './settings';
 import welcomeSource from '../content/welcome.md?raw';
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
   <header class="topbar">
     <button class="brand" data-act="home" title="Home">${icons.logo}<span>mdviewer</span></button>
+    <button class="tool" data-act="focus" aria-pressed="false" title="Dim everything but the paragraph you're reading">${icons.focus}<span class="label">Focus</span></button>
     <button class="tool primary" data-act="open">${icons.open}<span class="label">Open</span></button>
   </header>
   <main class="workspace"></main>
@@ -27,16 +30,30 @@ app.innerHTML = `
 
 const workspace = app.querySelector<HTMLElement>('.workspace')!;
 const picker = app.querySelector<HTMLInputElement>('input[type=file]')!;
+let pickTarget: Pane;
 
-const pane = new Pane(0, { onFiles: (p, files) => openFiles(p, files) });
-workspace.appendChild(pane.el);
+const handlers = {
+  onFiles: (p: Pane, files: FileList | File[]) => void openFiles(p, files),
+  onClose: (p: Pane) => goHome(p),
+  onReplace: (p: Pane) => pick(p),
+};
 
-function goHome(): void {
-  pane.showContent(renderHome({ openFile: () => picker.click(), openWelcome }));
+const panes = [new Pane(0, handlers)];
+workspace.append(...panes.map((p) => p.el));
+pickTarget = panes[0];
+
+function pick(target: Pane): void {
+  pickTarget = target;
+  picker.click();
 }
 
-function openWelcome(): void {
-  pane.show({ id: 'welcome', kind: 'md', addedAt: 0, shared: true, ...parseMarkdown(welcomeSource, 'welcome.md') });
+function goHome(p: Pane = panes[0]): void {
+  p.showContent(renderHome({ openFile: () => pick(p), openWelcome: () => openWelcome(p) }));
+}
+
+function openWelcome(p: Pane): void {
+  p.show({ id: 'welcome', kind: 'md', addedAt: 0, shared: true, ...parseMarkdown(welcomeSource, 'welcome.md') });
+  applyFocus();
 }
 
 async function openFiles(target: Pane, files: FileList | File[]): Promise<void> {
@@ -44,20 +61,37 @@ async function openFiles(target: Pane, files: FileList | File[]): Promise<void> 
   if (!file) return;
   try {
     target.show(await loadFile(file));
+    applyFocus();
   } catch (err) {
     alert((err as Error).message);
   }
 }
 
-pane.head.addEventListener('click', (e) => {
-  if ((e.target as Element).closest('[data-act="close"]')) goHome();
+function applyFocus(): void {
+  const on = settings.get().focus;
+  panes.forEach((p) => p.setFocus(on));
+  app.querySelector('[data-act="focus"]')!.setAttribute('aria-pressed', String(on));
+}
+
+app.querySelector('.topbar')!.addEventListener('click', (e) => {
+  const act = (e.target as Element).closest<HTMLElement>('[data-act]')?.dataset.act;
+  if (act === 'home') goHome();
+  if (act === 'open') pick(panes[0]);
+  if (act === 'focus') {
+    settings.set({ focus: !settings.get().focus });
+    applyFocus();
+  }
 });
-app.querySelector('[data-act="home"]')!.addEventListener('click', goHome);
-app.querySelector('[data-act="open"]')!.addEventListener('click', () => picker.click());
+
 picker.addEventListener('change', () => {
-  if (picker.files?.length) void openFiles(pane, picker.files);
+  if (picker.files?.length) void openFiles(pickTarget, picker.files);
   picker.value = '';
 });
 
-void newId;
+window.addEventListener('resize', () => panes.forEach((p) => p.update()));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') panes.forEach((p) => p.head.querySelector<HTMLElement>('.outline-pop')?.setAttribute('hidden', ''));
+});
+
 goHome();
+applyFocus();

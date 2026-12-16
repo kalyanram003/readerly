@@ -194,13 +194,9 @@
   font-size: 1.1em;
 }
 
-.prose img,
-.prose svg:not(.octicon) {
+.prose img {
   max-width: 100%;
   height: auto;
-}
-
-.prose img {
   display: block;
   margin: 1.6em auto;
   border-radius: 6px;
@@ -402,6 +398,16 @@
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.3em 0;
+}
+
+.prose pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose pre.mermaid .node rect,
+.prose pre.mermaid .node polygon {
+  filter: none !important;
 }
 
 .prose pre.mermaid {
