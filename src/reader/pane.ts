@@ -71,6 +71,7 @@ export class Pane {
 
   /** Replace whatever the pane shows with arbitrary content (home screen). */
   showContent(node: HTMLElement): void {
+    this.resetPages();
     this.doc = null;
     this.sections = [];
     this.rail = null;
@@ -82,6 +83,7 @@ export class Pane {
   }
 
   show(doc: Doc): void {
+    this.resetPages();
     this.doc = doc;
     this.el.classList.add('has-doc');
     this.el.classList.remove('is-home');
@@ -117,6 +119,7 @@ export class Pane {
       ${contents}
       <span class="pane-title"></span>
       <span class="pane-meta"></span>
+      ${doc.kind === 'pdf' && doc.pdfData ? `<button class="tool" data-act="pages" aria-pressed="false" title="Switch between the reading view and the original PDF pages">${icons.pages}<span class="label">Pages</span></button>` : ''}
       <button class="tool" data-act="replace" title="Open a different file in this pane">${icons.replace}<span class="label">Replace</span></button>
       <button class="tool" data-act="close" title="Close document">${icons.close}<span class="sr-only">Close</span></button>
       <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>`;
@@ -135,12 +138,43 @@ export class Pane {
     if (act === 'close') this.handlers.onClose(this);
     if (act === 'replace') this.handlers.onReplace(this);
     if (act === 'contents') this.togglePop();
+    if (act === 'pages') void this.togglePages();
     const link = target.closest<HTMLAnchorElement>('.outline-pop a');
     if (link) {
       e.preventDefault();
       this.togglePop(false);
       this.scrollToId(link.dataset.id!);
     }
+  }
+
+  private pagesView: HTMLElement | null = null;
+
+  /** PDFs only: swap the reflowed text for the original pages and back. */
+  private async togglePages(): Promise<void> {
+    const btn = this.head.querySelector<HTMLElement>('[data-act="pages"]');
+    if (!this.doc?.pdfData || !btn) return;
+    if (this.pagesView) {
+      this.pagesView.remove();
+      this.pagesView = null;
+      this.grid.hidden = false;
+      btn.setAttribute('aria-pressed', 'false');
+      this.update();
+      return;
+    }
+    btn.setAttribute('aria-pressed', 'true');
+    this.grid.hidden = true;
+    this.pagesView = document.createElement('div');
+    this.pagesView.className = 'pdf-pages';
+    this.scroller.appendChild(this.pagesView);
+    this.scroller.scrollTop = 0;
+    const { renderPdfPages } = await import('../parsers/pdf');
+    await renderPdfPages(this.doc.pdfData, this.pagesView);
+  }
+
+  private resetPages(): void {
+    this.pagesView?.remove();
+    this.pagesView = null;
+    this.grid.hidden = false;
   }
 
   private togglePop(force?: boolean): void {

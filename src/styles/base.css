@@ -288,3 +288,20 @@ input {
     padding: 32px 20px 30vh;
   }
 }
+
+/* Original PDF pages */
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 16px 20vh;
+}
+
+.pdf-pages canvas {
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--rule), 0 12px 30px -18px color-mix(in srgb, var(--ink) 50%, transparent);
+}
