@@ -57,6 +57,7 @@ const handlers = {
   onReplace: (p: Pane) => void showHome(p, true),
   onCopyLink: (p: Pane) => void copyLink(p),
   onPrint: (p: Pane) => printPane(p),
+  onToggleOutline: () => toggleOutline(),
   onScroll: (p: Pane) => {
     syncScroll(p);
     rememberPosition(p);
@@ -68,6 +69,7 @@ let active: Pane;
 
 function addPane(): Pane {
   const p = new Pane(panes.length, handlers);
+  p.setOutline(settings.get().outline);
   p.el.addEventListener('pointerdown', () => (active = p));
   p.el.addEventListener('focusin', () => (active = p));
   panes.push(p);
@@ -235,6 +237,15 @@ function togglePanel(force?: boolean): void {
   button('appearance').setAttribute('aria-expanded', String(open));
 }
 
+function applyOutline(): void {
+  panes.forEach((p) => p.setOutline(settings.get().outline));
+}
+
+function toggleOutline(): void {
+  settings.set({ outline: !settings.get().outline });
+  applyOutline();
+}
+
 function applyFocus(): void {
   const on = settings.get().focus;
   panes.forEach((p) => p.setFocus(on));
@@ -263,6 +274,12 @@ document.addEventListener('pointerdown', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  // O folds or opens the outline, unless the user is typing somewhere.
+  const typing = (e.target as Element).closest('input, textarea, select, [contenteditable]');
+  if (e.key.toLowerCase() === 'o' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing) {
+    toggleOutline();
+    return;
+  }
   if (e.key !== 'Escape') return;
   togglePanel(false);
   panes.forEach((p) => p.head.querySelector<HTMLElement>('.outline-pop')?.setAttribute('hidden', ''));

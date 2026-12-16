@@ -5,6 +5,8 @@ export interface Settings {
   measure: number;
   leading: number;
   focus: boolean;
+  /** Whether the outline in the margin is open. */
+  outline: boolean;
   split: boolean;
   syncScroll: boolean;
 }
@@ -18,6 +20,7 @@ export const defaults: Settings = {
   measure: 66,
   leading: 1.7,
   focus: false,
+  outline: true,
   split: false,
   syncScroll: false,
 };

@@ -9,12 +9,84 @@
   padding: 6px 0 6px 18px;
   overflow-y: auto;
   scrollbar-width: none;
+  transition: width 0.28s var(--ease), padding 0.28s var(--ease);
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  margin: 0 0 8px;
+}
+
+.rail-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.rail-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+
+.rail-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rail-toggle:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Folded: a slim strip that still shows the reading thread. */
+.rail.collapsed {
+  width: 32px;
+  height: min(52vh, 440px);
+  padding-left: 0;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.rail.collapsed .rail-label,
+.rail.collapsed .outline {
+  display: none;
+}
+
+.rail.collapsed .rail-head {
+  justify-content: center;
+}
+
+.rail.collapsed .thread {
+  left: 15px;
+}
+
+.rail.collapsed:hover .thread {
+  background: color-mix(in srgb, var(--accent) 25%, var(--rule));
+}
+
+.rail.collapsed:hover .rail-toggle {
+  background: var(--surface);
+  color: var(--accent);
 }
 
 .thread {
   position: absolute;
   left: 0;
-  top: 8px;
+  top: 46px;
   bottom: 8px;
   width: 2px;
   border-radius: 2px;

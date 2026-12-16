@@ -29,6 +29,10 @@ The **Aa** menu holds the themes, typefaces and sizes. A few suggestions:
 2. **Lamplight** or **Graphite** in the evening.
 3. **Hyperlegible** or **OpenDyslexic** type if letters tend to blur together.
 
+### Hide the outline
+
+The outline in the margin folds away with the button beside **Contents**, or press **O**. A thin thread stays behind to show your progress; click it to bring the outline back.
+
 ### Focus mode
 
 **Focus** dims everything except the paragraph you are reading. It helps on long documents when your eyes keep jumping ahead.

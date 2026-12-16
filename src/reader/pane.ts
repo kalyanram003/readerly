@@ -11,6 +11,7 @@ export interface PaneHandlers {
   onScroll?(pane: Pane): void;
   onCopyLink?(pane: Pane): void;
   onPrint?(pane: Pane): void;
+  onToggleOutline?(pane: Pane): void;
 }
 
 export class Pane {
@@ -24,6 +25,7 @@ export class Pane {
   private sections: Section[] = [];
   private minutes = 1;
   private rail: HTMLElement | null = null;
+  private outlineOpen = true;
   private frame = 0;
   private current = '';
   /** Share of the text read so far, 0..1. */
@@ -103,8 +105,14 @@ export class Pane {
     if (this.sections.length > 1) {
       this.rail = document.createElement('aside');
       this.rail.className = 'rail';
-      this.rail.innerHTML = '<div class="thread"><span></span></div>';
+      this.rail.innerHTML = `
+        <div class="rail-head">
+          <span class="rail-label">Contents</span>
+          <button class="rail-toggle" type="button" data-act="outline"></button>
+        </div>
+        <div class="thread"><span></span></div>`;
       this.rail.appendChild(renderOutline(this.sections));
+      this.setOutline(this.outlineOpen);
       nodes.unshift(this.rail);
     }
     this.grid.replaceChildren(...nodes);
@@ -196,7 +204,26 @@ export class Pane {
   }
 
   /** In-document links (outline, footnotes) scroll this pane instead of changing the URL. */
+  /** Open or fold the margin outline. Folded, it leaves a slim strip with the progress thread. */
+  setOutline(open: boolean): void {
+    this.outlineOpen = open;
+    if (!this.rail) return;
+    this.rail.classList.toggle('collapsed', !open);
+    const btn = this.rail.querySelector<HTMLButtonElement>('.rail-toggle')!;
+    btn.innerHTML = open ? icons.collapse : icons.expand;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Hide contents' : 'Show contents');
+    btn.title = open ? 'Hide contents (O)' : 'Show contents (O)';
+    this.rail.querySelector('.outline')?.toggleAttribute('inert', !open);
+  }
+
   private onLinkClick(e: Event): void {
+    const target = e.target as Element;
+    // Folded rail: the toggle, or anywhere on the strip, brings the outline back.
+    if (target.closest('[data-act="outline"]') || target.closest('.rail.collapsed')) {
+      this.handlers.onToggleOutline?.(this);
+      return;
+    }
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
     if (!a) return;
     e.preventDefault();

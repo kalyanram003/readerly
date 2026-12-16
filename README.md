@@ -30,7 +30,7 @@ Readerly takes the file and resets it the way a good book or long-form article w
 ### Reading
 
 - **Book typography.** Lines run about 66 characters with generous spacing, set in [Literata](https://github.com/googlefonts/literata), a typeface designed for long reading on screens.
-- **Outline in the margin.** Sections are numbered and listed beside the text, with a thread that fills as you read. Click any entry to jump to it.
+- **Outline in the margin.** Sections are numbered and listed beside the text, with a thread that fills as you read. Click any entry to jump to it. Fold it away with one click (or press <kbd>O</kbd>) and a slim progress thread stays behind until you want it back.
 - **Progress you can feel.** A progress bar and "6 min left" stay in the header, and every saved document shows how far you got.
 - **Focus mode.** Dims everything except the paragraph you are reading.
 - **Side by side.** Split the screen to read two documents at once, each with its own outline and Replace button. Link scroll moves both together.
