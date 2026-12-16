@@ -1,70 +1,152 @@
-# mdviewer
+<div align="center">
 
-Markdown, Word and PDF files are hard to read in a plain editor. mdviewer opens them on a page built for reading: a book typeface, comfortable line length, an outline in the margin and a progress bar that shows how far you've got.
+<img src="public/favicon.svg" width="72" height="72" alt="" />
 
-**Live site:** https://kalyanram003.github.io/mdviewer/
+# Readerly
 
-![Reading a document in mdviewer](docs/screenshots/reading.png)
+**Markdown, Word and PDF files, set on a page made for reading.**
+
+Drop in a file and get book typography, an outline in the margin, nine themes, side-by-side reading and print to PDF.<br />
+Free, open source, and private: your files never leave your browser.
+
+[**Open Readerly**](https://kalyanram003.github.io/readerly/) &nbsp;|&nbsp; [Read the guide](https://kalyanram003.github.io/readerly/#/read/welcome) &nbsp;|&nbsp; [Report a bug](https://github.com/kalyanram003/readerly/issues)
+
+[![Deploy](https://github.com/kalyanram003/readerly/actions/workflows/deploy.yml/badge.svg)](https://github.com/kalyanram003/readerly/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2c5b8c.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/kalyanram003/readerly?style=flat&color=2c5b8c)](https://github.com/kalyanram003/readerly/stargazers)
+
+<img src="docs/screenshots/reading.png" alt="Readerly showing a document with numbered sections and an outline in the margin" width="900" />
+
+</div>
+
+## Why
+
+Most of what we read for work arrives as a file: a README, a spec, a report, a paper. Editors show those files as raw text, and PDF viewers show them as fixed pages built for printing. Neither was designed for reading on a screen, so long documents feel like a chore and get skimmed or put off.
+
+Readerly takes the file and resets it the way a good book or long-form article would be set. It uses a comfortable line length and a typeface made for screen reading, and it shows at every moment where you are and how much is left.
 
 ## Features
 
-- **Open `.md`, `.docx` and `.pdf` files.** Drag a file onto the page or use Open. Markdown gets the full GitHub feature set: tables, task lists, footnotes, callouts (`> [!NOTE]`), highlighted code, KaTeX math and Mermaid diagrams.
-- **Reading aids.** Section numbers hang in the margin. The sticky outline has a thread that fills as you read, and the header shows the time left. Focus mode dims everything except the paragraph you're on.
-- **Side-by-side reading.** Split the screen and open a different document on each side. Each side has its own Replace button, and Link scroll moves both together.
-- **Nine themes**, with an Auto mode that follows your system:
+### Reading
+
+- **Book typography.** Lines run about 66 characters with generous spacing, set in [Literata](https://github.com/googlefonts/literata), a typeface designed for long reading on screens.
+- **Outline in the margin.** Sections are numbered and listed beside the text, with a thread that fills as you read. Click any entry to jump to it.
+- **Progress you can feel.** A progress bar and "6 min left" stay in the header, and every saved document shows how far you got.
+- **Focus mode.** Dims everything except the paragraph you are reading.
+- **Side by side.** Split the screen to read two documents at once, each with its own outline and Replace button. Link scroll moves both together.
+- **Print and save as PDF.** Prints just the document, ink on white whatever the theme, with sensible page breaks and link addresses written out.
+
+### Files
+
+| Format | What you get |
+| --- | --- |
+| Markdown (`.md`) | Everything GitHub renders: tables, task lists, footnotes, callouts (`> [!NOTE]`), highlighted code, KaTeX math and Mermaid diagrams |
+| Word (`.docx`) | Headings, lists, tables, links and images, mapped from Word styles |
+| PDF (`.pdf`) | A reflowed reading view rebuilt from the text, plus the original pages one click away |
+
+### Make it yours
+
+<img src="docs/screenshots/themes.png" alt="The appearance panel with nine themes, five typefaces and size controls" width="900" />
+
+- **Nine themes:**
   - Light: Porcelain, Linen, Dawn and Newsprint.
   - Dark: Lamplight, Graphite, Forest, Blueprint and Midnight (true black for OLED).
-- **Five typefaces**, including Atkinson Hyperlegible and OpenDyslexic. You can also change text size, line width and line spacing.
-- **Your files stay on your device.** Nothing is uploaded. Files are parsed in the browser and kept in IndexedDB, and each one reopens at the place you stopped.
-- **Shared documents.** Any Markdown file in `content/` is published with the site and gets its own link: `/#/read/<file-name>`.
+  - Auto follows your system setting.
+- **Five typefaces:** Literata, Source Serif, Atkinson Hyperlegible, OpenDyslexic and a typewriter mono.
+- **Text size, line width and line spacing**, remembered between visits.
 
-| Split view | Blueprint theme | A PDF, reflowed, in Lamplight |
+| Split view | Blueprint | Focus mode in Lamplight |
 | --- | --- | --- |
-| ![](docs/screenshots/split.png) | ![](docs/screenshots/blueprint.png) | ![](docs/screenshots/pdf-lamplight.png) |
+| <img src="docs/screenshots/split.png" alt="Two documents side by side" /> | <img src="docs/screenshots/blueprint.png" alt="Callouts and code in the Blueprint theme" /> | <img src="docs/screenshots/focus-lamplight.png" alt="Focus mode dimming all but the current paragraph" /> |
+
+### Private by design
+
+There is no server and no account. Files are parsed inside your browser and saved in its local storage (IndexedDB) so they reopen where you stopped. Nothing is uploaded, tracked or shared unless you put a file in the repository yourself.
 
 ## How PDFs are handled
 
-A PDF stores where each glyph sits on the page, not which line is a heading. mdviewer rebuilds the structure from that layout:
+A PDF records where each glyph sits on the page, not which line is a heading. Readerly rebuilds the structure from that layout:
 
 - font sizes are ranked into heading levels
 - wrapped lines and hyphenated words are joined back together
 - bullet lines become lists
 - running headers and page numbers that repeat on every page are dropped
 
-This works well for reports, articles and papers, and less well for slides or multi-column layouts. The **Pages** button always shows the original. Scanned PDFs have no text layer, so they open in the original-pages view only.
+This works well for reports, articles and papers, and less well for slides and multi-column layouts. The **Pages** button always shows the original, and scanned PDFs (images with no text) open as pages.
 
-## Why it looks the way it does
+Old `.doc` files aren't supported. Open them in Word or LibreOffice and save as `.docx`.
 
-- **Line length of about 66 characters and line height of 1.7.** Long lines make the eye lose its place on the return sweep. Cramped lines make paragraphs feel heavier than they are.
-- **Literata for body text.** It was designed for long-form reading on screens.
-- **Visible progress.** The time left, the outline thread and the progress bar on each saved document answer "how much more?", which is often the reason people stop reading.
-- **A quiet interface.** The controls stay out of the text column and there's no decoration competing with the words.
+## Share a document with a link
+
+Any Markdown file in [`content/`](content) is published with the site:
+
+1. Add a file, for example `content/onboarding.md`, and push to `main`.
+2. It appears under "Shared on this site" on the home screen.
+3. Anyone can open it at `https://kalyanram003.github.io/readerly/#/read/onboarding`, or use **Copy link** in the reader.
 
 ## Run it locally
 
+You need Node.js 20 or newer.
+
 ```bash
+git clone https://github.com/kalyanram003/readerly.git
+cd readerly
 npm install
 npm run dev      # http://localhost:5173
-npm test         # parser, reflow, library and routing tests
+npm test         # parser, PDF reflow, library and routing tests
 npm run build    # production build in dist/
 ```
 
-## Deploy
+## Host your own copy
 
-Every push to `main` runs the tests and publishes to GitHub Pages through `.github/workflows/deploy.yml`.
+**GitHub Pages:** fork the repository, then go to Settings > Pages and set Source to "GitHub Actions". Every push to `main` runs the tests and deploys.
 
-To host on Vercel instead, import the repository and keep the defaults: build command `npm run build`, output directory `dist`.
+**Vercel:**
 
-## Sharing a document
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/kalyanram003/readerly)
 
-1. Put a Markdown file in `content/`, for example `content/onboarding.md`.
-2. Push to `main`.
-3. It appears under "Shared on this site" on the home screen, at `https://kalyanram003.github.io/mdviewer/#/read/onboarding`.
+**Custom domain:**
 
-## Built with
+1. Put the domain on a single line in `public/CNAME`.
+2. Point the domain's DNS at GitHub Pages.
 
-Vite and TypeScript, with no framework. Parsing uses markdown-it, mammoth (Word) and pdf.js. HTML is sanitized with DOMPurify, and saved documents are stored with idb-keyval.
+The build serves from the root automatically when that file exists.
+
+## How it works
+
+```mermaid
+flowchart LR
+  F[Your file] --> P{Format}
+  P -->|.md| M[markdown-it]
+  P -->|.docx| W[mammoth]
+  P -->|.pdf| D[pdf.js + reflow]
+  M & W & D --> S[DOMPurify]
+  S --> R[Reader: outline, progress, themes]
+  R --> L[(IndexedDB on your device)]
+```
+
+The app is a static site built with Vite and TypeScript, with no UI framework. Heavy parts (pdf.js, mammoth, Mermaid and the extra typefaces) load only when a file needs them.
+
+```text
+src/
+  parsers/   markdown.ts, docx.ts, pdf.ts, reflow.ts (PDF structure), sanitize.ts
+  reader/    pane.ts (one reading pane), outline.ts, stats.ts, print.ts, enhance.ts
+  ui/        home.ts, shelf.ts, appearance.ts
+  styles/    themes.css, prose.css (reading typography), print.css, ...
+content/     Markdown files published with the site
+tests/       Vitest suites
+```
+
+## Roadmap
+
+- [ ] Highlights and margin notes, saved with the document
+- [ ] EPUB support
+- [ ] Install as an app and read offline
+- [ ] Keyboard shortcuts for themes, focus and navigation
+- [ ] Export a document as a single self-contained HTML file
+
+Ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT © kalyanram003
+[MIT](LICENSE) © kalyanram003

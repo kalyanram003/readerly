@@ -3,7 +3,7 @@ import { sharedDoc, listShared, slugFromHash } from '../src/shared';
 
 describe('shared documents', () => {
   it('loads the guide from content/', () => {
-    expect(sharedDoc('welcome')?.title).toBe('Welcome to mdviewer');
+    expect(sharedDoc('welcome')?.title).toBe('Welcome to Readerly');
     expect(sharedDoc('welcome')?.shared).toBe(true);
   });
 

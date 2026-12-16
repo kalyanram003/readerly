@@ -1,5 +1,5 @@
 {
-  "name": "mdviewer",
+  "name": "readerly",
   "version": "0.1.0",
   "description": "Turn Markdown, Word and PDF files into a calm, beautiful reading page.",
   "scripts": {
@@ -43,9 +43,9 @@
   },
   "private": true,
   "type": "module",
-  "homepage": "https://kalyanram003.github.io/mdviewer/",
+  "homepage": "https://kalyanram003.github.io/readerly/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kalyanram003/mdviewer.git"
+    "url": "https://github.com/kalyanram003/readerly.git"
   }
 }

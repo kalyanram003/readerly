@@ -2,7 +2,7 @@ import { get, set, del, createStore } from 'idb-keyval';
 import type { Doc, DocKind } from './types';
 
 /** Documents live in IndexedDB on this device; nothing is sent anywhere. */
-const store = createStore('mdviewer', 'docs');
+const store = createStore('readerly', 'docs');
 
 export interface Entry {
   id: string;

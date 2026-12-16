@@ -95,8 +95,8 @@ A code block named `mermaid` becomes a diagram:
 
 ```mermaid
 sequenceDiagram
-  You->>mdviewer: Drop a file
-  mdviewer-->>You: A page worth reading
+  You->>Readerly: Drop a file
+  Readerly-->>You: A page worth reading
 ```
 
 ## Footnotes

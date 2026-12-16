@@ -9,7 +9,7 @@ export interface Settings {
   syncScroll: boolean;
 }
 
-const KEY = 'mdviewer:settings';
+const KEY = 'readerly:settings';
 
 export const defaults: Settings = {
   theme: 'auto',

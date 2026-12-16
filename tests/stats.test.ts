@@ -3,7 +3,7 @@ import { countWords, readingMinutes, numberSections, formatLeft } from '../src/r
 
 describe('reading stats', () => {
   it('counts words across whitespace and punctuation', () => {
-    expect(countWords('  Hello, world.\nThis is   mdviewer ')).toBe(5);
+    expect(countWords('  Hello, world.\nThis is   Readerly ')).toBe(5);
     expect(countWords('')).toBe(0);
   });
 

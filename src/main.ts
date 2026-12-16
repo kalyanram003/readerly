@@ -27,7 +27,7 @@ import { sharedDoc, listShared, slugFromHash, linkFor, GUIDE } from './shared';
 const app = document.getElementById('app')!;
 app.innerHTML = `
   <header class="topbar">
-    <button class="brand" data-act="home" title="Home">${icons.logo}<span>mdviewer</span></button>
+    <button class="brand" data-act="home" title="Home">${icons.logo}<span>Readerly</span></button>
     <button class="tool" data-act="sync" aria-pressed="false" hidden title="Scroll both sides together">${icons.link}<span class="label">Link scroll</span></button>
     <button class="tool" data-act="split" aria-pressed="false" title="Read two documents side by side">${icons.split}<span class="label">Split</span></button>
     <button class="tool" data-act="appearance" aria-expanded="false" aria-controls="appearance" title="Theme, typeface and size">${icons.type}<span class="label">Appearance</span></button>
@@ -48,7 +48,7 @@ app.appendChild(panel);
 settings.subscribe(applyAppearance);
 
 // ---------- panes ----------
-const SESSION = 'mdviewer:session';
+const SESSION = 'readerly:session';
 const saveTimers = new WeakMap<Pane, number>();
 
 const handlers = {

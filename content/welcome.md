@@ -1,4 +1,4 @@
-# Welcome to mdviewer
+# Welcome to Readerly
 
 Drop a Markdown, Word or PDF file anywhere on this page and it opens here, set for reading: comfortable line length, a real book typeface, an outline in the margin and a quiet bar that tells you how far you have come.
 
