@@ -50,6 +50,7 @@ input {
 
 #app {
   height: 100%;
+  overflow: hidden;
   display: grid;
   grid-template-rows: var(--bar-h) 1fr;
 }
@@ -141,12 +142,12 @@ input {
 /* ---------- workspace & panes ---------- */
 .workspace {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
 }
 
 .workspace.split {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .workspace.split .pane + .pane {
@@ -155,8 +156,8 @@ input {
 
 @media (max-width: 900px) {
   .workspace.split {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   }
   .workspace.split .pane + .pane {
     border-left: 0;
@@ -304,4 +305,35 @@ input {
   background: #fff;
   border-radius: 4px;
   box-shadow: 0 1px 0 var(--rule), 0 12px 30px -18px color-mix(in srgb, var(--ink) 50%, transparent);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 1.4;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.25s var(--ease);
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast:empty {
+  display: none;
+}
+
+.tool[hidden] {
+  display: none;
 }

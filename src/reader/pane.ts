@@ -24,6 +24,8 @@ export class Pane {
   private rail: HTMLElement | null = null;
   private frame = 0;
   private current = '';
+  /** Share of the text read so far, 0..1. */
+  progress = 0;
   /** Set while another pane drives our scroll, so we don't echo it back. */
   silent = false;
 
@@ -63,6 +65,7 @@ export class Pane {
     this.el.addEventListener('dragover', (e) => e.preventDefault());
     this.el.addEventListener('drop', (e) => {
       e.preventDefault();
+      e.stopPropagation();
       depth = 0;
       this.el.classList.remove('drop-target');
       if (e.dataTransfer?.files.length) this.handlers.onFiles(this, e.dataTransfer.files);
@@ -225,6 +228,7 @@ export class Pane {
     const art = this.article.getBoundingClientRect();
     const span = art.height - box.height * 0.6;
     const progress = span > 0 ? Math.min(1, Math.max(0, (box.top + box.height * 0.4 - art.top) / span)) : 1;
+    this.progress = progress;
 
     const bar = this.head.querySelector<HTMLElement>('.progress');
     bar?.querySelector('span')?.style.setProperty('transform', `scaleX(${progress})`);
