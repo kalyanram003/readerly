@@ -10,6 +10,7 @@ import './styles/prose.css';
 import './styles/home.css';
 import './styles/rail.css';
 import './styles/appearance.css';
+import './styles/print.css';
 
 import { icons } from './icons';
 import { Pane } from './reader/pane';
@@ -20,6 +21,7 @@ import { applyAppearance } from './themes';
 import { createAppearancePanel } from './ui/appearance';
 import { listDocs, saveDoc, getDoc, touchDoc, savePosition, removeDoc } from './library';
 import type { Doc } from './types';
+import { printPane, installPrintHooks } from './reader/print';
 import { sharedDoc, listShared, slugFromHash, linkFor, GUIDE } from './shared';
 
 const app = document.getElementById('app')!;
@@ -54,6 +56,7 @@ const handlers = {
   onClose: (p: Pane) => void showHome(p),
   onReplace: (p: Pane) => void showHome(p, true),
   onCopyLink: (p: Pane) => void copyLink(p),
+  onPrint: (p: Pane) => printPane(p),
   onScroll: (p: Pane) => {
     syncScroll(p);
     rememberPosition(p);
@@ -264,6 +267,8 @@ document.addEventListener('keydown', (e) => {
   togglePanel(false);
   panes.forEach((p) => p.head.querySelector<HTMLElement>('.outline-pop')?.setAttribute('hidden', ''));
 });
+
+installPrintHooks(() => (active?.doc ? active : (panes.find((p) => p.doc) ?? null)));
 
 window.addEventListener('hashchange', () => {
   const slug = slugFromHash(location.hash);

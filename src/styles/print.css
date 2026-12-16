@@ -1,0 +1,188 @@
+/* Paper layout: ink on white whatever the screen theme, no app chrome. */
+@page {
+  size: auto;
+  margin: 18mm 17mm 20mm;
+}
+
+@media print {
+  :root,
+  html[data-theme] {
+    --bg: #ffffff;
+    --surface: #f2f2f2;
+    --ink: #111111;
+    --ink-soft: #333333;
+    --ink-faint: #6b6b6b;
+    --rule: #cfcfcf;
+    --accent: #1f4f82;
+    --code-bg: #f4f4f4;
+    --mark: #fff1a8;
+    --c-keyword: #8b2f6f;
+    --c-string: #2f6a2a;
+    --c-comment: #6b6b6b;
+    --c-number: #8a4f0a;
+    --c-title: #1f4f82;
+    --tip: #2f7d5b;
+    --important: #6a4aa3;
+    --warning: #965f08;
+    --caution: #a83434;
+    --size: 11pt;
+    --leading: 1.55;
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #app {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  #app {
+    display: block;
+  }
+
+  .topbar,
+  .toast,
+  .appearance,
+  .pane-head,
+  .rail,
+  .copy-btn,
+  .pane:not(.print-target),
+  body.printing .pane:not(.print-target) {
+    display: none !important;
+  }
+
+  .workspace,
+  .workspace.split,
+  .pane,
+  .pane-scroll {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: 0 !important;
+  }
+
+  .pane-grid {
+    display: block;
+    padding: 0;
+  }
+
+  .prose {
+    max-width: none;
+    font-size: var(--size);
+    orphans: 3;
+    widows: 3;
+  }
+
+  .pane.focus .prose > * {
+    opacity: 1 !important;
+  }
+
+  /* Section numbers sit inline: the page margin is not ours to draw in. */
+  .prose [data-num]::before {
+    position: static;
+    display: inline-block;
+    margin-right: 0.5em;
+    vertical-align: 0.2em;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .prose h1 {
+    font-size: 2.1em;
+  }
+
+  .prose pre,
+  .prose table,
+  .prose figure,
+  .prose img,
+  .prose .markdown-alert,
+  .prose blockquote,
+  .prose .katex-display,
+  .prose pre.mermaid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .prose pre {
+    white-space: pre-wrap;
+    overflow: visible;
+    border: 1px solid var(--rule);
+  }
+
+  .prose .table-wrap {
+    overflow: visible;
+  }
+
+  .prose a {
+    color: var(--ink);
+    text-decoration-color: var(--rule);
+  }
+
+  /* On paper a link can't be clicked, so print where it goes. */
+  .prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--font-ui);
+    font-size: 0.75em;
+    color: var(--ink-faint);
+    word-break: break-all;
+  }
+
+  .prose .markdown-alert {
+    background: none;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--tone);
+  }
+
+  .pdf-pages {
+    display: block;
+    padding: 0;
+  }
+
+  .pdf-pages canvas {
+    display: block;
+    width: 100% !important;
+    box-shadow: none;
+    border-radius: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .pane-grid[hidden] {
+    display: none !important;
+  }
+}
+
+/* Diagrams are drawn in the screen theme's colours; repaint them for paper. */
+@media print {
+  .prose pre.mermaid svg :is(rect, polygon, circle, ellipse, path.basic, .node path):not(.marker) {
+    fill: #f4f4f4 !important;
+    stroke: #555 !important;
+  }
+
+  .prose pre.mermaid svg :is(.edgePath path, .flowchart-link, line, .messageLine0, .messageLine1) {
+    stroke: #555 !important;
+  }
+
+  .prose pre.mermaid svg :is(marker path, .arrowheadPath, .arrowMarkerPath) {
+    fill: #555 !important;
+    stroke: #555 !important;
+  }
+
+  .prose pre.mermaid svg :is(text, tspan, .nodeLabel, .edgeLabel, .label, .messageText, .actor) {
+    fill: #111 !important;
+    color: #111 !important;
+  }
+
+  .prose pre.mermaid svg .edgeLabel,
+  .prose pre.mermaid svg .labelBkg {
+    background: #fff !important;
+  }
+}
