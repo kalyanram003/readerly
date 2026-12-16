@@ -1,14 +1,18 @@
 import { icons } from '../icons';
 import type { Entry } from '../library';
+import type { SharedEntry } from '../shared';
+import { readingMinutes } from '../reader/stats';
 import { renderShelf } from './shelf';
 
 export interface HomeOptions {
   recent: Entry[];
+  shared: SharedEntry[];
   /** Set when the pane is choosing a replacement for an open document. */
   replacing?: string;
   openFile(): void;
   openWelcome(): void;
   openSaved(id: string): void;
+  openShared(slug: string): void;
   removeSaved(id: string): void;
   back?(): void;
 }
@@ -43,6 +47,20 @@ export function renderHome(o: HomeOptions): HTMLElement {
     section.className = 'home-section';
     section.innerHTML = `<h2>On this device</h2>`;
     section.appendChild(renderShelf(o.recent, { open: o.openSaved, remove: o.removeSaved }));
+    el.appendChild(section);
+  }
+  if (o.shared.length) {
+    const section = document.createElement('section');
+    section.className = 'home-section';
+    section.innerHTML = `<h2>Shared on this site</h2><ul class="shelf"></ul>`;
+    const list = section.querySelector('ul')!;
+    for (const e of o.shared) {
+      const li = document.createElement('li');
+      li.innerHTML = `<button class="shelf-open" type="button"><span class="shelf-kind">Markdown</span><span class="shelf-title"></span><span class="shelf-meta">${readingMinutes(e.words)} min read</span></button>`;
+      li.querySelector('.shelf-title')!.textContent = e.title;
+      li.querySelector('button')!.addEventListener('click', () => o.openShared(e.slug));
+      list.appendChild(li);
+    }
     el.appendChild(section);
   }
   return el;

@@ -9,6 +9,7 @@ export interface PaneHandlers {
   onClose(pane: Pane): void;
   onReplace(pane: Pane): void;
   onScroll?(pane: Pane): void;
+  onCopyLink?(pane: Pane): void;
 }
 
 export class Pane {
@@ -123,6 +124,7 @@ export class Pane {
       <span class="pane-title"></span>
       <span class="pane-meta"></span>
       ${doc.kind === 'pdf' && doc.pdfData ? `<button class="tool" data-act="pages" aria-pressed="false" title="Switch between the reading view and the original PDF pages">${icons.pages}<span class="label">Pages</span></button>` : ''}
+      ${doc.shared ? `<button class="tool" data-act="link" title="Copy a link anyone can open">${icons.link}<span class="label">Copy link</span></button>` : ''}
       <button class="tool" data-act="replace" title="Open a different file in this pane">${icons.replace}<span class="label">Replace</span></button>
       <button class="tool" data-act="close" title="Close document">${icons.close}<span class="sr-only">Close</span></button>
       <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>`;
@@ -142,6 +144,7 @@ export class Pane {
     if (act === 'replace') this.handlers.onReplace(this);
     if (act === 'contents') this.togglePop();
     if (act === 'pages') void this.togglePages();
+    if (act === 'link') this.handlers.onCopyLink?.(this);
     const link = target.closest<HTMLAnchorElement>('.outline-pop a');
     if (link) {
       e.preventDefault();

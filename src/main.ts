@@ -15,13 +15,12 @@ import { icons } from './icons';
 import { Pane } from './reader/pane';
 import { renderHome } from './ui/home';
 import { ACCEPT, loadFile } from './loader';
-import { parseMarkdown } from './parsers/markdown';
 import { settings } from './settings';
 import { applyAppearance } from './themes';
 import { createAppearancePanel } from './ui/appearance';
 import { listDocs, saveDoc, getDoc, touchDoc, savePosition, removeDoc } from './library';
 import type { Doc } from './types';
-import welcomeSource from '../content/welcome.md?raw';
+import { sharedDoc, listShared, slugFromHash, linkFor, GUIDE } from './shared';
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
@@ -48,13 +47,13 @@ settings.subscribe(applyAppearance);
 
 // ---------- panes ----------
 const SESSION = 'mdviewer:session';
-const WELCOME = 'welcome';
 const saveTimers = new WeakMap<Pane, number>();
 
 const handlers = {
   onFiles: (p: Pane, files: FileList | File[]) => void openFiles(p, files),
   onClose: (p: Pane) => void showHome(p),
   onReplace: (p: Pane) => void showHome(p, true),
+  onCopyLink: (p: Pane) => void copyLink(p),
   onScroll: (p: Pane) => {
     syncScroll(p);
     rememberPosition(p);
@@ -75,8 +74,21 @@ function addPane(): Pane {
 
 active = addPane();
 
-function welcomeDoc(): Doc {
-  return { id: WELCOME, kind: 'md', addedAt: 0, shared: true, ...parseMarkdown(welcomeSource, 'welcome.md') };
+function openShared(p: Pane, slug: string): void {
+  const doc = sharedDoc(slug);
+  if (!doc) return toast(`There is no shared document called “${slug}”.`);
+  display(p, doc);
+}
+
+async function copyLink(p: Pane): Promise<void> {
+  const slug = p.doc?.id.replace(/^shared:/, '');
+  if (!slug) return;
+  try {
+    await navigator.clipboard.writeText(linkFor(slug));
+    toast('Link copied. Anyone with it can read this document.');
+  } catch {
+    toast(linkFor(slug));
+  }
 }
 
 async function showHome(p: Pane, replacing = false): Promise<void> {
@@ -87,10 +99,12 @@ async function showHome(p: Pane, replacing = false): Promise<void> {
   p.showContent(
     renderHome({
       recent,
+      shared: listShared(),
       replacing: replacing && current ? current.title : undefined,
       back: replacing && current ? () => display(p, current) : undefined,
       openFile: () => pick(p),
-      openWelcome: () => display(p, welcomeDoc()),
+      openWelcome: () => openShared(p, GUIDE),
+      openShared: (slug) => openShared(p, slug),
       openSaved: (id) => void openSaved(p, id),
       removeSaved: async (id) => {
         await removeDoc(id);
@@ -157,6 +171,10 @@ function rememberPosition(p: Pane): void {
 
 function saveSession(): void {
   localStorage.setItem(SESSION, JSON.stringify(panes.map((p) => p.doc?.id ?? '')));
+  // Keep the address bar pointing at a shared document so it can be copied as-is.
+  const first = panes[0].doc;
+  const hash = first?.shared ? `#/read/${first.id.replace(/^shared:/, '')}` : '';
+  if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
 }
 
 async function restoreSession(): Promise<void> {
@@ -168,9 +186,13 @@ async function restoreSession(): Promise<void> {
   }
   if (settings.get().split) setSplit(true, false);
   const entries = await listDocs();
+  // A shared link wins over whatever was open last time.
+  const linked = slugFromHash(location.hash);
+  if (linked && sharedDoc(linked)) ids[0] = `shared:${linked}`;
+  else if (linked) toast(`There is no shared document called “${linked}”.`);
   for (const [i, p] of panes.entries()) {
     const id = ids[i];
-    if (id === WELCOME) display(p, welcomeDoc());
+    if (id?.startsWith('shared:') && sharedDoc(id.slice(7))) openShared(p, id.slice(7));
     else if (id && entries.some((e) => e.id === id)) await openSaved(p, id);
     else await showHome(p);
   }
@@ -241,6 +263,11 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   togglePanel(false);
   panes.forEach((p) => p.head.querySelector<HTMLElement>('.outline-pop')?.setAttribute('hidden', ''));
+});
+
+window.addEventListener('hashchange', () => {
+  const slug = slugFromHash(location.hash);
+  if (slug) openShared(panes[0], slug);
 });
 
 window.addEventListener('resize', () => panes.forEach((p) => p.update()));

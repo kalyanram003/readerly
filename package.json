@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "test": "vitest run"
   },
-  "author": "Kalyan Ram",
+  "author": "kalyanram003",
   "license": "MIT",
   "devDependencies": {
     "@types/dompurify": "^3.0.5",
@@ -42,5 +42,10 @@
     "pdfjs-dist": "^6.5.438"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "homepage": "https://kalyanram003.github.io/mdviewer/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kalyanram003/mdviewer.git"
+  }
 }
